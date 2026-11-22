@@ -1,4 +1,5 @@
 # 1- BASE DE CONHECIMENTO
+
 REGRAS = [
     {"id": "R01", "sintomas": ["nao_liga", "sem_luz_placa"], "diagnostico": "Fonte de alimentacao queimada ou cabo de energia desligado."},
     {"id": "R02", "sintomas": ["nao_liga", "luz_placa_acesa", "bipa_continuo"], "diagnostico": "Curto-circuito na placa-mae ou problema grave de energia."},
@@ -22,3 +23,23 @@ REGRAS = [
     {"id": "R20", "sintomas": ["liga", "mouse_nao_move_cursor"], "diagnostico": "Sensor sujo, pilha fraca ou porta USB ruim."},
     {"id": "R21", "sintomas": ["liga", "nao_conecta_wi_fi"], "diagnostico": "Placa Wi-Fi desligada, sem driver ou antena solta."}
 ]
+
+# 2- MOTOR DE INFERÊNCIA (Encadeamento para Frente)
+
+    def rodar_motor_inferencia(sintomas_usuario, rastro_explicacao):
+    diagnosticos_encontrados = []
+
+    for regra in REGRAS:
+        rastro_explicacao.append(f"Verificando regra {regra['id']}...")
+
+        match = True
+        for sintoma_regra in regra["sintomas"]:
+            if sintoma_regra not in sintomas_usuario:
+                match = False
+                break
+
+        if match:
+            rastro_explicacao.append(f"-> Sucesso! A regra {regra['id']} foi acionada.")
+            diagnosticos_encontrados.append((regra["id"], regra["diagnostico"]))
+
+    return diagnosticos_encontrados
