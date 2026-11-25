@@ -43,3 +43,67 @@ REGRAS = [
             diagnosticos_encontrados.append((regra["id"], regra["diagnostico"]))
 
     return diagnosticos_encontrados
+
+ # 3. INTERFACE COM O USUÁRIO E TRATAMENTO DE EXCEÇÕES
+def obter_sintomas_usuario():
+    sintomas = []
+    print("\n--- PASSO A PASSO DA TRIAGEM ---")
+    print("Responda com [s] para Sim ou [n] para Nao:\n")
+
+    perguntas = [
+        ("O computador nao da nenhum sinal de vida?", "nao_liga"),
+        ("A placa-mae esta totalmente apagada (sem luzes)?", "sem_luz_placa"),
+        ("A luz da placa-mae acende?", "luz_placa_acesa"),
+        ("Escuta bipes continuos ao tentar ligar?", "bipa_continuo"),
+        ("O computador liga e desliga sozinho imediatamente?",
+"liga_e_desliga_imediato"),
+        ("O cooler do processador esta parado?", "cooler_parado"),
+        ("O computador chega a ligar (acende luzes ou gira coolers)?", "liga"),
+        ("Voce sente cheiro de queimado vindo da maquina?", "cheiro_de_queimado"),
+        ("A data e a hora do sistema desconfiguram sempre que desliga?",
+"nao_salva_data"),
+        ("A tela fica totalmente preta (sem video)?", "sem_video"),
+        ("Escuta bipes curtos repetidos ao ligar?", "bipes_curtos"),
+        ("Escuta um bipe longo ao ligar?", "bipe_longo"),
+        ("O computador apresenta tela azul?", "tela_azul"),
+        ("O computador reinicia sozinho aleatoriamente?", "reinicia_sozinho"),
+        ("A imagem aparece riscada ou com falhas graficas (artefatos)?",
+"video_triscado_ou_artefatos"),
+        ("A tela fica extremamente escura (quase impossivel de enxergar)?",
+"imagem_muito_escura"),
+        ("Aparece a mensagem 'No Bootable Device' na tela?",
+"mensagem_no_bootable_device"),
+        ("O Windows esta extremamente lento?", "windows_muito_lento"),
+        ("Escuta barulhos estranhos (estalos/tec-tec) vindos do HD?",
+"barulho_estranho"),
+        ("O sistema trava na tela da logo do Windows?",
+"trava_na_logo_do_windows"),
+        ("Instalou um SSD novo e ele nao e reconhecido?",
+"nao_reconhece_ssd_novo"),
+        ("O HD some do sistema aleatoriamente durante o uso?",
+"some_o_hd_aleatoriamente"),
+        ("Esta sem internet usando o cabo de rede?", "sem_internet_cabo"),
+        ("A luz da porta de rede (onde conecta o cabo) esta apagada?",
+"luz_porta_apagada"),
+        ("As portas USB pararam de funcionar?", "usb_nao_funciona"),
+        ("O computador nao sai som nenhum?", "audio_nao_sai_som"),
+        ("O teclado nao responde ao digitar?", "teclado_nao_responde"),
+        ("O cursor do mouse nao se move na tela?", "mouse_nao_move_cursor"),
+        ("O computador nao conecta na rede Wi-Fi?", "nao_conecta_wi_fi")
+]
+
+    for texto_pergunta, codigo_sintoma in perguntas:
+        while True:
+            try:
+                resposta = input(f"{texto_pergunta} (s/n): ").strip().lower()
+                if resposta in ['s', 'sim']:
+                    sintomas.append(codigo_sintoma)
+                    break
+                elif resposta in ['n', 'nao', 'não']:
+                    break
+                else:
+            print("Entrada invalida! Digite apenas 's' para sim ou 'n' para
+            nao.")
+        except Exception as e:
+            print(f"Erro na leitura: {e}. Tente novamente.")
+return sintomas
