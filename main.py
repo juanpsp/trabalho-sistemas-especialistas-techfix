@@ -107,3 +107,30 @@ def obter_sintomas_usuario():
         except Exception as e:
             print(f"Erro na leitura: {e}. Tente novamente.")
 return sintomas
+
+
+# Parte 4 - Fluxo principal e explicacao do diagnostico
+def main():
+print("=" * 42)
+print(" TechFix - Assistencia Tecnica")
+print("=" * 42)
+historico_regras = []
+lista_sintomas = obter_sintomas_usuario()
+print("\nProcessando os sintomas informados...")
+diagnosticos = rodar_motor_inferencia(lista_sintomas, historico_regras)
+print("\n" + "-" * 42)
+print("RESULTADO DO DIAGNOSTICO")
+print("-" * 42)
+if len(diagnosticos) > 0:
+print("Possivel(is) problema(s) identificado(s):")
+for item in diagnosticos:
+print(" -> [" + item[0] + "] " + item[1])
+else:
+print("Nao foi possivel chegar a um diagnostico com esses dados.")
+print("Orientacao: encaminhar o equipamento para analise presencial.")
+print("\n--- Rastro da decisao (Explicacao) ---")
+print("Quantidade de regras avaliadas:", len(REGRAS))
+for etapa in historico_regras:
+print(" *", etapa)
+if __name__ == "__main__":
+main()
